@@ -56,8 +56,9 @@ const HabitList = () => {
     );
   }
 
-  const visibleHabits = showAll ? habits : habits.slice(0, 3);
-  const hasHiddenHabits = habits.length > visibleHabits.length;
+  const collapsedCount = 3;
+  const visibleHabits = showAll ? habits : habits.slice(0, collapsedCount);
+  const hasToggle = habits.length > collapsedCount;
 
   return (
     <div className="mx-auto mt-6 max-w-md px-4 pb-20">
@@ -110,6 +111,16 @@ const HabitList = () => {
         <h3 className="text-xs font-bold uppercase text-slate-500">
           Your Routine
         </h3>
+
+        {hasToggle && (
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            className="text-xs font-semibold text-indigo-600 hover:underline"
+          >
+            {showAll ? "Show less" : `View all (${habits.length})`}
+          </button>
+        )}
       </div>
 
       <div className="space-y-3">
@@ -117,16 +128,6 @@ const HabitList = () => {
           <HabitItem key={habit.id} habit={habit} />
         ))}
       </div>
-
-      {(hasHiddenHabits || showAll) && (
-        <button
-          type="button"
-          onClick={() => setShowAll((prev) => !prev)}
-          className="mt-4 text-left text-sm font-semibold text-slate-700 underline decoration-slate-300 underline-offset-4"
-        >
-          {showAll ? "Show fewer habits" : `Show all ${habits.length} habits`}
-        </button>
-      )}
     </div>
   );
 };

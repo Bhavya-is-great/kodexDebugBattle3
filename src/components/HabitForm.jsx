@@ -6,7 +6,7 @@ const getToday = () => new Date().toISOString().split("T")[0];
 const HabitForm = () => {
   const { addHabit } = useHabit();
 
-  const { register, handleSubmit, reset } = useForm({
+  const { register, handleSubmit, reset, formState: {errors} } = useForm({
     defaultValues: {
       goalValue: "",
       unit: "mins",
@@ -51,8 +51,9 @@ const HabitForm = () => {
             id="name"
             className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none transition-placeholder focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
             placeholder="e.g. Morning Exercise"
-            {...register("name", { required: true })}
+            {...register("name", { required: "Please enter a name" })}
           />
+          <p className="text-xs text-red-600 mt-0.5">{errors?.name?.message}</p>
         </div>
 
         <div className="grid grid-cols-2 gap-4">
@@ -66,7 +67,7 @@ const HabitForm = () => {
               min="1"
               className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500"
               placeholder="30"
-              {...register("goalValue")}
+              {...register("goalValue", {required: true})}
             />
           </div>
 
